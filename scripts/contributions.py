@@ -106,13 +106,13 @@ def render(history):
     height = bottom + 64
     rows = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {height}" width="860" height="{height}" role="img" aria-labelledby="title desc">
   <title id="title">Вклады Vollmond410 за всё время</title>
-  <desc id="desc">{start:%d.%m.%Y}–{end:%d.%m.%Y}. Всего {fmt(count)} вкладов, {fmt(active)} активных дней. По годам: {", ".join(f"{year} — {fmt(sum(days.values()))}" for year, days in history.items())}.</desc>
+  <desc id="desc">{start:%d.%m.%Y}–{end:%d.%m.%Y}. Вклады — {fmt(count)}. Активные дни — {fmt(active)}. По годам: {", ".join(f"{year} — {fmt(sum(days.values()))}" for year, days in history.items())}.</desc>
   <rect x=".5" y=".5" width="859" height="{height - 1}" rx="14" fill="#0d1117" stroke="#30363d"/>
   <g font-family="Consolas,Menlo,monospace">
     <text x="28" y="45" fill="#e6edf3" font-size="27" font-weight="700">Вклады за всё время</text>
     <text x="28" y="75" fill="#9eacba" font-size="16">{start:%d.%m.%Y} — {end:%d.%m.%Y}</text>
-    <text x="832" y="44" text-anchor="end" fill="#62d986" font-size="25" font-weight="700">{fmt(count)} вкладов</text>
-    <text x="832" y="75" text-anchor="end" fill="#9eacba" font-size="16">{fmt(active)} активных дней</text>''']
+    <text x="832" y="44" text-anchor="end" fill="#62d986" font-size="25" font-weight="700">Вклады · {fmt(count)}</text>
+    <text x="832" y="75" text-anchor="end" fill="#9eacba" font-size="16">Активные дни · {fmt(active)}</text>''']
     for index, (year, days) in enumerate(reversed(history.items())):
         rows.extend(draw_year(year, days, 112 + 120 * index))
 
