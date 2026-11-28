@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Render only the calendar an anonymous viewer can see on GitHub."""
+"""Render the public GitHub contribution calendar for every account year."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 
 SOURCE = 'https://github.com/users/Vollmond410/contributions'
+ACCOUNT_CREATED = date(2020, 11, 26)
 DESTINATION = Path(__file__).resolve().parents[1] / 'assets/contributions.svg'
 MONTHS = ('Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек')
-COLORS = ('#243047', '#25565e', '#307f82', '#4eb0aa', '#a0e6d6')
+COLORS = ('#252c36', '#15532e', '#217c42', '#32ab5b', '#62d986')
+BANDS = ('0', '1–2', '3–5', '6–9', '10+')
 
 
 class CalendarParser(HTMLParser):
@@ -23,7 +27,7 @@ class CalendarParser(HTMLParser):
     def handle_starttag(self, tag, raw_attributes):
         attributes = dict(raw_attributes)
         if tag == 'td' and {'data-date', 'data-level', 'id'} <= attributes.keys():
-            self.cells[attributes['id']] = (date.fromisoformat(attributes['data-date']), int(attributes['data-level']))
+            self.cells[date.fromisoformat(attributes['data-date'])] = attributes['id']
         if tag == 'tool-tip':
             self.tooltip = attributes.get('for')
 
@@ -40,78 +44,99 @@ class CalendarParser(HTMLParser):
             self.tooltip = None
 
 
-def read_days(page, today):
+def read_year(year, today):
+    year_start, year_end = date(year, 1, 1), date(year, 12, 31)
+    query = urlencode({'from': year_start.isoformat(), 'to': year_end.isoformat()})
+    request = Request(f'{SOURCE}?{query}', headers={
+        'User-Agent': 'Vollmond profile calendar',
+        'Accept-Language': 'en-US',
+    })
+    with urlopen(request, timeout=25) as response:
+        page = response.read(2_000_000).decode('utf-8')
+
     parser = CalendarParser()
     parser.feed(page)
-    available = {day: (level, parser.counts.get(identifier))
-                 for identifier, (day, level) in parser.cells.items() if day <= today}
-    if not available:
-        raise ValueError('GitHub did not return a contribution calendar')
-    end = max(available)
-    if (today - end).days > 2:
-        raise ValueError('GitHub returned an outdated calendar')
-    start = end - timedelta(days=364)
-    days = [(start + timedelta(days=offset)) for offset in range(365)]
-    if any(day not in available or available[day][1] is None or not 0 <= available[day][0] < len(COLORS)
-           for day in days):
-        raise ValueError('The visible contribution calendar is incomplete')
-    return [(day, *available[day]) for day in days]
+    start, end = max(year_start, ACCOUNT_CREATED), min(year_end, today)
+    days = [start + timedelta(days=offset) for offset in range((end - start).days + 1)]
+    counts = {day: parser.counts.get(parser.cells.get(day)) for day in days}
+    missing = [day for day, count in counts.items() if count is None]
+    if missing:
+        raise ValueError(f'GitHub calendar for {year} is missing counts from {missing[0]}')
+    return counts
 
 
-def render(days):
-    start, end = days[0][0], days[-1][0]
-    first_sunday = start - timedelta(days=(start.weekday() + 1) % 7)
-    total = sum(count for _, _, count in days)
-    active = sum(count > 0 for _, _, count in days)
+def fmt(number):
+    return f'{number:,}'.replace(',', ' ')
 
-    def fmt(number):
-        return f'{number:,}'.replace(',', ' ')
 
-    rows = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
-  <title id="title">Активность Vollmond за год</title>
-  <desc id="desc">Календарь GitHub · число вкладов {fmt(total)}, активных дней {active}. {start:%d.%m.%Y} — {end:%d.%m.%Y}. Ячейки сгруппированы по неделям, с воскресенья по субботу.</desc>
-  <rect x="1" y="1" width="958" height="298" rx="19" fill="#131d2f" stroke="#445471"/>
-  <g font-family="Segoe UI,Arial,sans-serif">
-    <text x="29" y="42" fill="#f1f5fc" font-size="25" font-weight="700">Активность на GitHub</text>
-    <text x="30" y="68" fill="#b6c7df" font-size="16">{start:%d.%m.%Y} — {end:%d.%m.%Y} · 365 дней</text>
-    <text x="930" y="38" fill="#a1e8d9" text-anchor="end" font-size="23" font-weight="700">Вкладов · {fmt(total)}</text>
-    <text x="930" y="64" fill="#b6c7df" text-anchor="end" font-size="16">Активных дней · {active}</text>
-    <path d="M29 86h902M29 246h902" stroke="#35435d"/>
-    <g fill="#b6c7df" font-size="13">''']
-    for weekday, label in ((1, 'Пн'), (3, 'Ср'), (5, 'Пт')):
-        rows.append(f'      <text x="29" y="{128 + weekday * 16}">{label}</text>')
-    last_month_x = -100
-    for day, _, _ in days:
-        if day != start and day.day != 1:
-            continue
-        x = 63 + 16 * ((day - first_sunday).days // 7)
-        if x - last_month_x >= 29 and x <= 910:
-            rows.append(f'      <text x="{x}" y="107">{MONTHS[day.month - 1]}</text>')
-            last_month_x = x
-    rows.append('    </g>')
-    for day, level, _ in days:
-        week, weekday = divmod((day - first_sunday).days, 7)
-        x, y = 63 + 16 * week, 118 + 16 * weekday
-        rows.append(f'    <rect x="{x}" y="{y}" width="12" height="12" rx="2.5" fill="{COLORS[level]}"/>')
-    rows += [
-        '    <text x="29" y="275" fill="#b6c7df" font-size="14">Данные видимого календаря GitHub</text>',
-        '    <text x="716" y="275" fill="#b6c7df" font-size="14">Меньше</text>',
+def week_index(day, year_start):
+    return ((day - year_start).days + (year_start.weekday() + 1) % 7) // 7
+
+
+def draw_year(year, days, top):
+    total = sum(days.values())
+    first = date(year, 1, 1)
+    rows = [
+        f'    <path d="M28 {top}h804" stroke="#30363d"/>',
+        f'    <text x="28" y="{top + 49}" fill="#e6edf3" font-size="27" font-weight="700">{year}</text>',
+        f'    <text x="28" y="{top + 73}" fill="#9eacba" font-size="16">{fmt(total)}</text>',
     ]
-    for i, color in enumerate(COLORS):
-        rows.append(f'    <rect x="{776 + i * 16}" y="263" width="12" height="12" rx="2.5" fill="{color}"/>')
-    rows += ['    <text x="863" y="275" fill="#b6c7df" font-size="14">Больше</text>', '  </g>', '</svg>', '']
+    for month, label in enumerate(MONTHS, 1):
+        x = 142 + 13 * week_index(date(year, month, 1), first)
+        rows.append(f'    <text x="{x}" y="{top + 20}" fill="#9eacba" font-size="11">{label}</text>')
+
+    paths = [[] for _ in COLORS]
+    for day, count in days.items():
+        level = sum(count >= limit for limit in (1, 3, 6, 10))
+        x = 142 + 13 * week_index(day, first)
+        y = top + 28 + 12 * ((day.weekday() + 1) % 7)
+        paths[level].append(f'M{x} {y}h10v9h-10z')
+    for color, path in zip(COLORS, paths):
+        if path:
+            rows.append(f'    <path fill="{color}" d="{"".join(path)}"/>')
+    return rows
+
+
+def render(history):
+    end = max(history[max(history)])
+    start = ACCOUNT_CREATED
+    count = sum(value for days in history.values() for value in days.values())
+    active = sum(value > 0 for days in history.values() for value in days.values())
+    bottom = 112 + 120 * len(history)
+    height = bottom + 64
+    rows = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {height}" width="860" height="{height}" role="img" aria-labelledby="title desc">
+  <title id="title">Вклады Vollmond410 за всё время</title>
+  <desc id="desc">{start:%d.%m.%Y}–{end:%d.%m.%Y}. Всего {fmt(count)} вкладов, {fmt(active)} активных дней. По годам: {", ".join(f"{year} — {fmt(sum(days.values()))}" for year, days in history.items())}.</desc>
+  <rect x=".5" y=".5" width="859" height="{height - 1}" rx="14" fill="#0d1117" stroke="#30363d"/>
+  <g font-family="Consolas,Menlo,monospace">
+    <text x="28" y="45" fill="#e6edf3" font-size="27" font-weight="700">Вклады за всё время</text>
+    <text x="28" y="75" fill="#9eacba" font-size="16">{start:%d.%m.%Y} — {end:%d.%m.%Y}</text>
+    <text x="832" y="44" text-anchor="end" fill="#62d986" font-size="25" font-weight="700">{fmt(count)} вкладов</text>
+    <text x="832" y="75" text-anchor="end" fill="#9eacba" font-size="16">{fmt(active)} активных дней</text>''']
+    for index, (year, days) in enumerate(reversed(history.items())):
+        rows.extend(draw_year(year, days, 112 + 120 * index))
+
+    rows += [
+        f'    <path d="M28 {bottom}h804" stroke="#30363d"/>',
+        f'    <text x="28" y="{bottom + 37}" fill="#9eacba" font-size="15">Вкладов за день</text>',
+    ]
+    for index, (color, label) in enumerate(zip(COLORS, BANDS)):
+        x = 444 + index * 80
+        rows.append(f'    <rect x="{x}" y="{bottom + 23}" width="16" height="16" rx="3" fill="{color}"/>')
+        rows.append(f'    <text x="{x + 23}" y="{bottom + 37}" fill="#9eacba" font-size="14">{label}</text>')
+    rows += ['  </g>', '</svg>', '']
     return '\n'.join(rows)
 
 
 def main():
-    request = Request(SOURCE, headers={'User-Agent': 'Vollmond profile calendar', 'Accept-Language': 'en-US'})
-    with urlopen(request, timeout=25) as response:
-        page = response.read(2_000_000).decode('utf-8')
-    calendar = read_days(page, datetime.now(timezone.utc).date())
-    svg = render(calendar)
+    today = datetime.now(timezone.utc).date()
+    years = range(ACCOUNT_CREATED.year, today.year + 1)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        history = dict(zip(years, pool.map(lambda year: read_year(year, today), years), strict=True))
+    svg = render(history)
     if not DESTINATION.exists() or DESTINATION.read_text(encoding='utf-8') != svg:
         DESTINATION.write_text(svg, encoding='utf-8', newline='\n')
-    print(f'Calendar rendered: {calendar[0][0]} to {calendar[-1][0]}')
+    print(f'Calendar rendered: {ACCOUNT_CREATED} to {max(history[today.year])}')
 
 
 if __name__ == '__main__':

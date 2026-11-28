@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300" role="img" aria-labelledby="title desc">
+  <title id="title">Vollmond · Карточка профиля</title>
+  <desc id="desc">ЧПУ и CAD/CAM. Инструменты технолога, разбор управляющих программ, расчёт режимов обработки и инженерная документация.</desc>
+  <rect x=".5" y=".5" width="439" height="299" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <path d="M.5 40V12A11.5 11.5 0 0 1 12 .5h416A11.5 11.5 0 0 1 439.5 12v28z" fill="#161b22" stroke="#30363d"/>
+  <circle cx="22" cy="20" r="4" fill="#ff7b72"/>
+  <circle cx="37" cy="20" r="4" fill="#e5b564"/>
+  <circle cx="52" cy="20" r="4" fill="#56d364"/>
+  <g font-family="Consolas,Menlo,monospace">
+    <text x="72" y="24" fill="#aab6c4" font-size="12">~/vollmond · profile</text>
+    <text x="25" y="76" fill="#62d986" font-size="17">$ cat profile.txt</text>
+    <text x="25" y="116" fill="#e6edf3" font-size="33" font-weight="700">Vollmond</text>
+    <text x="27" y="141" fill="#91c4ff" font-size="16">@Vollmond410</text>
+    <path d="M25 159h390" stroke="#30363d"/>
+    <g font-size="15">
+      <text x="25" y="188" fill="#f0bd75">ОБЛАСТЬ</text>
+      <text x="147" y="188" fill="#e6edf3">ЧПУ · CAD/CAM</text>
+      <text x="25" y="219" fill="#f0bd75">ПРОЕКТЫ</text>
+      <text x="147" y="219" fill="#e6edf3">Утилиты для технолога</text>
+      <text x="25" y="250" fill="#f0bd75">РАБОТА</text>
+      <text x="147" y="250" fill="#e6edf3">Режимы обработки · УП</text>
+      <text x="147" y="273" fill="#aab6c4">Инженерная документация</text>
+    </g>
+  </g>
+</svg>
