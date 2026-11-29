@@ -23,7 +23,7 @@
 
 ## Вклады с 2023 года
 
-[![Календарь вкладов Vollmond410 по дням и годам с 2023 года](./assets/contributions.svg)](./assets/contributions.svg)
+[![Календарь вкладов Vollmond410 по дням и годам с 2023 года](./assets/contributions.svg?from=2023)](./assets/contributions.svg?from=2023)
 
 Источник — календарь активности, видимый в [профиле GitHub](https://github.com/Vollmond410?tab=overview).
 
