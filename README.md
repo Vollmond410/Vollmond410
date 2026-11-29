@@ -1,44 +1,34 @@
-<h2 align="center">
-  <samp>&gt; Привет, я <a href="https://github.com/Vollmond410"><strong>Vollmond</strong></a></samp>
-</h2>
+<p align="center"><samp>&gt; PROFILE</samp></p>
 
-<h3 align="center"><code>vollmond410@github ~ $ whoami</code></h3>
+<h1 align="center">Vollmond</h1>
+
+<p align="center">Разрабатываю игровые системы, интерфейсы и инженерные инструменты.</p>
 
 <p align="center">
-  <img src="./assets/ascii-moon.svg" width="400" alt="Луна из ASCII-символов">
-  <img src="./assets/info-card.svg" width="440" alt="Vollmond. ЧПУ и CAD/CAM, утилиты для технолога и инженерная документация.">
+  <img src="./assets/ascii-portrait.svg" width="380" alt="ASCII-портрет по аватарке Vollmond410 на GitHub">
 </p>
 
 <p align="center">
+  <a href="#направления">Направления</a> ·
+  <a href="#вклады-с-2023-года">Вклады</a> ·
+  <a href="#языки-и-разметка">Языки</a> ·
   <a href="https://github.com/Vollmond410?tab=repositories">Репозитории</a>
-  ·
-  <a href="https://github.com/Vollmond410?tab=overview">Профиль GitHub</a>
 </p>
 
-<h3 align="center"><code>vollmond410@github ~ $ ./contributions --all-time</code></h3>
+## Направления
 
-<p align="center">
-  <a href="./assets/contributions.svg">
-    <img src="./assets/contributions.svg" width="860" alt="Тепловая карта всех вкладов Vollmond410 на GitHub, по годам">
-  </a>
-</p>
+- **Игровые системы.** Проектирую сценарии, состояния и правила взаимодействия. Связываю действия на клиенте с серверной логикой.
+- **Интерфейсы.** Собираю экраны для управления и навигации. Продумываю обратную связь при действиях, загрузке и ошибках.
+- **Инженерные инструменты.** Реализую расчёты, обработку данных и проверку исходных параметров. Автоматизирую повторяемые операции.
 
-<p align="center">
-  <sub>С даты регистрации. Источник — календарь вкладов, видимый в профиле GitHub.</sub>
-</p>
+## Вклады с 2023 года
 
-<h2 align="center"><samp>「 Рабочий стек 」</samp></h2>
+[![Календарь вкладов Vollmond410 по дням и годам с 2023 года](./assets/contributions.svg)](./assets/contributions.svg)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&amp;logo=javascript&amp;logoColor=F7DF1E" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/PowerShell-28609A?style=for-the-badge&amp;logo=powershell&amp;logoColor=white" alt="PowerShell">
-</p>
+Источник — календарь активности, видимый в [профиле GitHub](https://github.com/Vollmond410?tab=overview).
 
-<p align="center">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white" alt="CSS">
-  <img src="https://img.shields.io/badge/Electron-334155?style=for-the-badge&amp;logo=electron&amp;logoColor=9FEAF9" alt="Electron">
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Git">
-  <img src="https://img.shields.io/badge/Markdown-30363D?style=for-the-badge&amp;logo=markdown&amp;logoColor=white" alt="Markdown">
-</p>
+## Языки и разметка
+
+[![Распределение отслеживаемых исходных файлов по языкам и разметке](./assets/languages.svg)](./assets/languages.svg)
+
+График показывает количество и долю отслеживаемых исходных файлов в выбранных частях игровых и инженерных проектов.

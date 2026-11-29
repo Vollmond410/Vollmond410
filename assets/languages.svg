@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 475" width="860" height="475" role="img" aria-labelledby="title desc">
+  <title id="title">Языки и разметка</title>
+  <desc id="desc">Отслеживаемые исходные файлы в выбранных частях локальных проектов. Всего 410. Lua — 285, JavaScript — 79, CSS / SCSS — 19, HTML — 10, Python — 9, C# — 4, SQL — 2, Batch — 1, PowerShell — 1.</desc>
+  <rect x=".5" y=".5" width="859" height="474" rx="14" fill="#101711" stroke="#344738"/>
+  <g font-family="Consolas,Menlo,monospace">
+    <text x="28" y="44" fill="#edf6e4" font-size="28" font-weight="700">Файлы по языкам</text>
+    <text x="28" y="73" fill="#b3c6ae" font-size="16">Файлы в выбранных разделах разработки</text>
+    <text x="832" y="43" text-anchor="end" fill="#9ceaab" font-size="23" font-weight="700">Файлов · 410</text>
+    <path d="M28 91h804" stroke="#344738"/>
+    <text x="28" y="127" fill="#edf6e4" font-size="17">Lua</text>
+    <rect x="205" y="113" width="490" height="16" rx="4" fill="#233329"/>
+    <rect x="205" y="113" width="340.61" height="16" rx="4" fill="#91a7ff"/>
+    <text x="832" y="127" text-anchor="end" fill="#d2e1ce" font-size="16">285 · 69,5%</text>
+    <text x="28" y="166" fill="#edf6e4" font-size="17">JavaScript</text>
+    <rect x="205" y="152" width="490" height="16" rx="4" fill="#233329"/>
+    <rect x="205" y="152" width="94.41" height="16" rx="4" fill="#f1d87c"/>
+    <text x="832" y="166" text-anchor="end" fill="#d2e1ce" font-size="16">79 · 19,3%</text>
+    <text x="28" y="205" fill="#edf6e4" font-size="17">CSS / SCSS</text>
+    <rect x="205" y="191" width="490" height="16" rx="4" fill="#233329"/>
+    <rect x="205" y="191" width="22.71" height="16" rx="4" fill="#d8a7ff"/>
+    <text x="832" y="205" text-anchor="end" fill="#d2e1ce" font-size="16">19 · 4,6%</text>
+    <text x="28" y="244" fill="#edf6e4" font-size="17">HTML</text>
+    <rect x="205" y="230" width="490" height="16" rx="4" fill="#233329"/>
+    <rect x="205" y="230" width="11.95" height="16" rx="4" fill="#ffab86"/>
+    <text x="832" y="244" text-anchor="end" fill="#d2e1ce" font-size="16">10 · 2,4%</text>
+    <text x="28" y="283" fill="#edf6e4" font-size="17">Python</text>
+    <rect x="205" y="269" width="490" height="16" rx="4" fill="#233329"/>
+    <rect x="205" y="269" width="10.76" height="16" rx="4" fill="#8dd4ef"/>
+    <text x="832" y="283" text-anchor="end" fill="#d2e1ce" font-size="16">9 · 2,2%</text>
+    <text x="28" y="322" fill="#edf6e4" font-size="17">C#</text>
+    <rect x="205" y="308" width="490" height="16" rx="4" fill="#233329"/>
+    <rect x="205" y="308" width="4.78" height="16" rx="4" fill="#82dbab"/>
+    <text x="832" y="322" text-anchor="end" fill="#d2e1ce" font-size="16">4 · 1,0%</text>
+    <text x="28" y="361" fill="#edf6e4" font-size="17">SQL</text>
+    <rect x="205" y="347" width="490" height="16" rx="4" fill="#233329"/>
+    <rect x="205" y="347" width="2.39" height="16" rx="4" fill="#f7bb91"/>
+    <text x="832" y="361" text-anchor="end" fill="#d2e1ce" font-size="16">2 · 0,5%</text>
+    <text x="28" y="400" fill="#edf6e4" font-size="17">Batch</text>
+    <rect x="205" y="386" width="490" height="16" rx="4" fill="#233329"/>
+    <rect x="205" y="386" width="1.20" height="16" rx="4" fill="#d2df98"/>
+    <text x="832" y="400" text-anchor="end" fill="#d2e1ce" font-size="16">1 · 0,2%</text>
+    <text x="28" y="439" fill="#edf6e4" font-size="17">PowerShell</text>
+    <rect x="205" y="425" width="490" height="16" rx="4" fill="#233329"/>
+    <rect x="205" y="425" width="1.20" height="16" rx="4" fill="#83bcff"/>
+    <text x="832" y="439" text-anchor="end" fill="#d2e1ce" font-size="16">1 · 0,2%</text>
+  </g>
+</svg>
