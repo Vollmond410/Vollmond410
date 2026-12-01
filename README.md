@@ -36,6 +36,6 @@
 
 ## Управляющие программы ЧПУ
 
-[![Счётчик токарных и фрезерных программ ЧПУ](./assets/cnc-programs.svg)](./assets/cnc-programs.svg)
+[![Счётчик программ GSK Lathe и Fanuc Mill](./assets/cnc-programs.svg?labels=gsk-fanuc)](./assets/cnc-programs.svg?labels=gsk-fanuc)
 
-Счётчик показывает количество файлов управляющих программ в рабочих папках. Токарные учтены по расширению `.cnc`, фрезерные — по файлам без расширения с командами ЧПУ.
+**GSK Lathe** — файлы `.cnc`. **Fanuc Mill** — файлы без расширения с командами ЧПУ.
