@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 222" width="860" height="222" role="img" aria-labelledby="title desc">
   <title id="title">Управляющие программы ЧПУ</title>
-  <desc id="desc">GSK Lathe (.cnc) — 18. Fanuc Mill (без расширения) — 68. Всего — 86.</desc>
+  <desc id="desc">GSK Lathe (.cnc) — 18. Fanuc Mill (без расширения) — 71. Всего — 89.</desc>
   <rect x=".5" y=".5" width="859" height="221" rx="14" fill="#101711" stroke="#344738"/>
   <g font-family="Consolas,Menlo,monospace">
     <text x="28" y="46" fill="#edf6e4" font-size="27" font-weight="700">Файлы по типу обработки</text>
-    <text x="832" y="45" text-anchor="end" fill="#9ceaab" font-size="23" font-weight="700">Всего · 86</text>
+    <text x="832" y="45" text-anchor="end" fill="#9ceaab" font-size="23" font-weight="700">Всего · 89</text>
     <path d="M28 66h804M430 87v106" stroke="#344738"/>
     <text x="28" y="105" fill="#edf6e4" font-size="20" font-weight="700">GSK Lathe</text>
     <text x="28" y="161" fill="#f1d87c" font-size="46" font-weight="700">18</text>
     <text x="28" y="193" fill="#b3c6ae" font-size="18">.cnc</text>
     <text x="460" y="105" fill="#edf6e4" font-size="20" font-weight="700">Fanuc Mill</text>
-    <text x="460" y="161" fill="#9ceaab" font-size="46" font-weight="700">68</text>
+    <text x="460" y="161" fill="#9ceaab" font-size="46" font-weight="700">71</text>
     <text x="460" y="193" fill="#b3c6ae" font-size="18">Без расширения</text>
   </g>
 </svg>
